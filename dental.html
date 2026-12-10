@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian Dental Clinic | Gentle, Modern Dentistry</title>
+<meta name="description" content="Meridian Dental Clinic offers check-ups, whitening, implants and emergency dental care. Book your appointment today.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0f766e;--teal-dark:#115e59;--mint:#ecfdf5;--ink:#0f172a;--muted:#475569;--line:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:Fraunces,serif;font-weight:700;font-size:1.35rem;color:var(--teal)}
+.logo span{color:var(--ink)}
+.links{display:flex;gap:28px;font-weight:500;font-size:.95rem}
+.links a:hover{color:var(--teal)}
+.btn{display:inline-block;background:var(--teal);color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;transition:.2s}
+.btn:hover{background:var(--teal-dark)}
+.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+.hero{background:linear-gradient(135deg,var(--mint),#fff 60%);padding:80px 0}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.tag{display:inline-block;background:#fff;border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:.85rem;color:var(--teal);font-weight:600;margin-bottom:18px}
+h1{font-family:Fraunces,serif;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.1;margin-bottom:18px}
+.hero p{color:var(--muted);font-size:1.1rem;margin-bottom:28px;max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-card{background:#fff;border-radius:24px;padding:28px;box-shadow:0 20px 50px rgba(15,118,110,.15)}
+.hero-art{height:220px;border-radius:16px;background:radial-gradient(circle at 30% 30%,#99f6e4,transparent 60%),linear-gradient(135deg,#14b8a6,#0f766e);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
+.stats b{display:block;font-size:1.4rem;color:var(--teal)}
+.stats small{color:var(--muted);font-size:.8rem}
+section{padding:80px 0}
+.head{text-align:center;max-width:620px;margin:0 auto 48px}
+h2{font-family:Fraunces,serif;font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:12px}
+.head p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{border:1px solid var(--line);border-radius:18px;padding:28px;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(15,23,42,.08);border-color:#99f6e4}
+.icon{width:48px;height:48px;border-radius:12px;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:16px}
+.card h3{margin-bottom:8px;font-size:1.1rem}
+.card p{color:var(--muted);font-size:.95rem}
+.why{background:var(--ink);color:#fff}
+.why .head p{color:#94a3b8}
+.why .card{border-color:#1e293b;background:#111c33}
+.why .card p{color:#94a3b8}
+.reviews .card p{font-style:italic;color:var(--ink)}
+.reviews .who{margin-top:14px;font-weight:600;font-size:.9rem;color:var(--teal)}
+.stars{color:#f59e0b;margin-bottom:10px}
+.book{background:var(--mint)}
+.book .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.info li{list-style:none;margin-bottom:14px;color:var(--muted)}
+.info b{color:var(--ink);display:block}
+form{background:#fff;padding:32px;border-radius:20px;box-shadow:0 14px 40px rgba(15,23,42,.08)}
+label{display:block;font-weight:500;font-size:.9rem;margin-bottom:6px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-bottom:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid #99f6e4;border-color:var(--teal)}
+form .btn{width:100%;border:none;cursor:pointer;font-size:1rem}
+.ok{display:none;background:var(--mint);color:var(--teal-dark);padding:14px;border-radius:10px;margin-top:14px;font-weight:500}
+footer{padding:32px 0;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+.call-fab{position:fixed;right:18px;bottom:18px;background:var(--teal);color:#fff;width:60px;height:60px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 10px 24px rgba(15,118,110,.4);z-index:20}
+@media(max-width:860px){.links{display:none}.hero .wrap,.book .wrap{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.call-fab{display:flex}section{padding:60px 0}.hero{padding:50px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a href="#" class="logo">Meridian<span> Dental</span></a>
+  <div class="links"><a href="#services">Services</a><a href="#why">Why us</a><a href="#reviews">Reviews</a><a href="#book">Contact</a></div>
+  <a href="tel:+15550142233" class="btn">Call (555) 014-2233</a>
+</nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="tag">Accepting new patients</span>
+    <h1>Gentle dentistry for a smile you'll love</h1>
+    <p>Modern, pain-free care for the whole family, from routine check-ups to implants and same-day emergency visits.</p>
+    <div class="cta"><a href="#book" class="btn">Book an appointment</a><a href="#services" class="btn ghost">Our services</a></div>
+  </div>
+  <div class="hero-card">
+    <div class="hero-art"><svg width="90" height="90" viewBox="0 0 24 24" fill="#fff"><path d="M12 3c-2-1.3-4.6-1.4-6.3.1C3.6 5 4 8.4 5 11c.8 2 1 4.5 1.4 6.8.3 2 1 3.2 2 3.2 1.3 0 1.5-2 1.8-3.7.2-1.3.7-2.3 1.8-2.3s1.6 1 1.8 2.3c.3 1.7.5 3.7 1.8 3.7 1 0 1.7-1.2 2-3.2.4-2.3.6-4.8 1.4-6.8 1-2.6 1.4-6-.7-7.9C16.6 1.6 14 1.7 12 3z"/></svg></div>
+    <div class="stats"><div><b>15+</b><small>Years</small></div><div><b>4.9★</b><small>Rating</small></div><div><b>8k+</b><small>Patients</small></div></div>
+  </div>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <div class="head"><h2>Our services</h2><p>Everything your smile needs, under one roof.</p></div>
+  <div class="grid">
+    <div class="card"><div class="icon">🦷</div><h3>Check-ups & Cleaning</h3><p>Thorough exams and professional cleaning to keep your teeth healthy.</p></div>
+    <div class="card"><div class="icon">✨</div><h3>Teeth Whitening</h3><p>Safe in-clinic whitening for visibly brighter teeth in one visit.</p></div>
+    <div class="card"><div class="icon">🔩</div><h3>Dental Implants</h3><p>Natural-looking, long-lasting replacements for missing teeth.</p></div>
+    <div class="card"><div class="icon">😁</div><h3>Clear Aligners</h3><p>Straighten your teeth discreetly with custom clear aligners.</p></div>
+    <div class="card"><div class="icon">👶</div><h3>Children's Dentistry</h3><p>Friendly, patient care that makes kids feel at ease.</p></div>
+    <div class="card"><div class="icon">🚑</div><h3>Emergency Care</h3><p>Toothache or broken tooth? Same-day appointments available.</p></div>
+  </div>
+</div></section>
+
+<section id="why" class="why"><div class="wrap">
+  <div class="head"><h2>Why patients choose us</h2><p>Comfort, honesty and modern technology at every visit.</p></div>
+  <div class="grid">
+    <div class="card"><h3>Pain-free approach</h3><p>Gentle techniques and modern anaesthesia for anxious patients.</p></div>
+    <div class="card"><h3>Clear pricing</h3><p>You get a written treatment plan and price before any work begins.</p></div>
+    <div class="card"><h3>Evening & weekend hours</h3><p>Appointments that fit around work and school.</p></div>
+  </div>
+</div></section>
+
+<section id="reviews" class="reviews"><div class="wrap">
+  <div class="head"><h2>What our patients say</h2><p>Sample reviews for demonstration.</p></div>
+  <div class="grid">
+    <div class="card"><div class="stars">★★★★★</div><p>"I used to dread the dentist. The team here changed that completely."</p><div class="who">Sample patient</div></div>
+    <div class="card"><div class="stars">★★★★★</div><p>"Booked online, seen the same afternoon for a cracked tooth. Excellent."</p><div class="who">Sample patient</div></div>
+    <div class="card"><div class="stars">★★★★★</div><p>"My kids actually look forward to their check-ups now."</p><div class="who">Sample patient</div></div>
+  </div>
+</div></section>
+
+<section id="book" class="book"><div class="wrap">
+  <div>
+    <h2>Book your visit</h2>
+    <p style="color:var(--muted);margin-bottom:28px">Send a request and we'll call you back within one business day to confirm a time.</p>
+    <ul class="info">
+      <li><b>Phone</b><a href="tel:+15550142233">(555) 014-2233</a></li>
+      <li><b>Address</b>120 Harbor Street, Springfield</li>
+      <li><b>Hours</b>Mon–Fri 9am–8pm · Sat 10am–4pm</li>
+    </ul>
+  </div>
+  <form id="f">
+    <label for="n">Full name</label><input id="n" required>
+    <label for="p">Phone number</label><input id="p" type="tel" required>
+    <label for="s">Service</label>
+    <select id="s"><option>Check-up & Cleaning</option><option>Teeth Whitening</option><option>Dental Implants</option><option>Clear Aligners</option><option>Emergency</option></select>
+    <label for="m">Message (optional)</label><textarea id="m" rows="3"></textarea>
+    <button class="btn" type="submit">Request appointment</button>
+    <div class="ok" id="ok">Thanks! We'll call you shortly to confirm your appointment.</div>
+  </form>
+</div></section>
+
+<footer>© 2026 Meridian Dental Clinic · Demo website for portfolio purposes</footer>
+<a href="tel:+15550142233" class="call-fab" aria-label="Call us">📞</a>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block';e.target.reset();});
+</script>
+</body>
+</html>

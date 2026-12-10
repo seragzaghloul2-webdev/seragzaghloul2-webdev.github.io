@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olive & Ember | Mediterranean Kitchen</title>
+<meta name="description" content="Olive & Ember serves wood-fired Mediterranean dishes. View our menu and reserve a table online.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#faf6ef;--ink:#2a211b;--ember:#c2410c;--olive:#4d5b2a;--muted:#6b5e53;--line:#e7dccb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Work Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:700;line-height:1.1}
+nav{display:flex;justify-content:space-between;align-items:center;height:76px;position:absolute;left:0;right:0;top:0;z-index:5;color:#fff}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700}
+.links{display:flex;gap:28px;font-size:.95rem}
+.btn{display:inline-block;padding:13px 26px;background:var(--ember);color:#fff;border-radius:4px;font-weight:600;letter-spacing:.03em;transition:.2s;border:none;cursor:pointer;font:inherit;font-weight:600}
+.btn:hover{background:#9a3412}
+.btn.line{background:transparent;border:1px solid #fff}
+.hero{min-height:92vh;display:flex;align-items:center;color:#fff;background:linear-gradient(rgba(30,20,12,.55),rgba(30,20,12,.75)),radial-gradient(circle at 70% 40%,#ea580c 0,#7c2d12 30%,#1c1917 70%);position:relative}
+.hero h1{font-size:clamp(3rem,8vw,5.5rem);margin-bottom:16px}
+.hero p{font-size:1.15rem;max-width:520px;opacity:.9;margin-bottom:30px}
+.eyebrow{text-transform:uppercase;letter-spacing:.25em;font-size:.8rem;color:#fdba74;margin-bottom:14px;display:block}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:96px 0}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-art{aspect-ratio:4/5;border-radius:6px;background:radial-gradient(circle at 40% 35%,#a3b86c,transparent 45%),radial-gradient(circle at 65% 70%,#ea580c,transparent 40%),linear-gradient(160deg,#4d5b2a,#2a211b)}
+h2{font-size:clamp(2.2rem,5vw,3.2rem);margin-bottom:18px}
+.about p{color:var(--muted);margin-bottom:14px}
+.center{text-align:center;max-width:600px;margin:0 auto 46px}
+.center p{color:var(--muted)}
+.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:40px;flex-wrap:wrap}
+.tab{padding:9px 20px;border:1px solid var(--line);border-radius:999px;background:transparent;cursor:pointer;font:inherit;color:var(--muted)}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px 60px;max-width:900px;margin:0 auto}
+.item{padding:16px 0;border-bottom:1px dashed var(--line)}
+.item .row{display:flex;justify-content:space-between;gap:14px}
+.item h3{font-size:1.35rem}
+.item .pr{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--ember)}
+.item p{color:var(--muted);font-size:.92rem}
+.hide{display:none}
+.band{background:var(--olive);color:#fff;text-align:center}
+.band .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.band h3{font-size:1.6rem;margin-bottom:6px}
+.band p{opacity:.85}
+.res{display:grid;grid-template-columns:1fr 1.1fr;gap:56px}
+.res ul{list-style:none;color:var(--muted)}
+.res li{margin-bottom:12px}.res b{color:var(--ink)}
+form{background:#fff;padding:34px;border:1px solid var(--line);border-radius:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:4px;font:inherit;margin-bottom:16px;background:var(--cream)}
+form .btn{width:100%}
+.ok{display:none;margin-top:14px;padding:12px;background:#fef3e2;color:var(--ember);border-radius:4px;font-weight:500}
+footer{background:var(--ink);color:#d6c8b8;text-align:center;padding:36px 0;font-size:.9rem}
+@media(max-width:860px){.links{display:none}.about,.res,.menu,.band .grid{grid-template-columns:1fr}section{padding:64px 0}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="wrap" style="width:100%"><nav class="wrap">
+    <a href="#" class="logo">Olive & Ember</a>
+    <div class="links"><a href="#about">Our story</a><a href="#menu">Menu</a><a href="#reserve">Reserve</a></div>
+    <a href="tel:+15550198877" class="btn line">Call to order</a>
+  </nav>
+  <span class="eyebrow">Wood-fired · Mediterranean</span>
+  <h1>Fire, olive oil<br>& good company</h1>
+  <p>Seasonal Mediterranean plates cooked over open flame, made to share with the people you love.</p>
+  <div class="cta"><a href="#reserve" class="btn">Reserve a table</a><a href="#menu" class="btn line">View menu</a></div>
+  </div>
+</div>
+
+<section id="about"><div class="wrap about">
+  <div class="about-art" role="img" aria-label="Decorative illustration"></div>
+  <div>
+    <span class="eyebrow" style="color:var(--ember)">Our story</span>
+    <h2>Cooked slowly, served generously</h2>
+    <p>Olive & Ember began with one wood-fired oven and a simple idea: honest food, made from scratch with ingredients from local growers.</p>
+    <p>Today our kitchen still revolves around that fire, from blistered flatbreads to slow-roasted lamb and charred seasonal vegetables.</p>
+    <a href="#menu" class="btn" style="margin-top:12px">Explore the menu</a>
+  </div>
+</div></section>
+
+<section id="menu" style="background:#fff"><div class="wrap">
+  <div class="center"><span class="eyebrow" style="color:var(--ember)">Menu</span><h2>From our fire</h2><p>Sample menu for demonstration.</p></div>
+  <div class="tabs"><button class="tab on" data-t="starters">Starters</button><button class="tab" data-t="mains">Mains</button><button class="tab" data-t="desserts">Desserts</button></div>
+  <div class="menu" data-g="starters">
+    <div class="item"><div class="row"><h3>Smoked Hummus</h3><span class="pr">$9</span></div><p>Chickpeas, tahini, ember-roasted garlic, warm flatbread</p></div>
+    <div class="item"><div class="row"><h3>Halloumi & Honey</h3><span class="pr">$11</span></div><p>Grilled halloumi, thyme honey, toasted sesame</p></div>
+    <div class="item"><div class="row"><h3>Charred Octopus</h3><span class="pr">$15</span></div><p>Lemon, capers, smoked paprika potatoes</p></div>
+    <div class="item"><div class="row"><h3>Fattoush</h3><span class="pr">$10</span></div><p>Crisp greens, sumac, pomegranate, crispy pita</p></div>
+  </div>
+  <div class="menu hide" data-g="mains">
+    <div class="item"><div class="row"><h3>Slow-Roasted Lamb</h3><span class="pr">$28</span></div><p>Twelve-hour lamb shoulder, herbed yogurt, freekeh</p></div>
+    <div class="item"><div class="row"><h3>Wood-Fired Sea Bass</h3><span class="pr">$26</span></div><p>Whole fish, chermoula, grilled lemon</p></div>
+    <div class="item"><div class="row"><h3>Chicken Shish</h3><span class="pr">$21</span></div><p>Marinated skewers, garlic toum, saffron rice</p></div>
+    <div class="item"><div class="row"><h3>Ember Aubergine</h3><span class="pr">$18</span></div><p>Smoked aubergine, tomato, feta, pine nuts</p></div>
+  </div>
+  <div class="menu hide" data-g="desserts">
+    <div class="item"><div class="row"><h3>Pistachio Baklava</h3><span class="pr">$8</span></div><p>Flaky layers, orange blossom syrup</p></div>
+    <div class="item"><div class="row"><h3>Burnt Basque Cheesecake</h3><span class="pr">$9</span></div><p>Caramelised top, fig compote</p></div>
+    <div class="item"><div class="row"><h3>Kunafa</h3><span class="pr">$10</span></div><p>Warm cheese pastry, rose syrup</p></div>
+    <div class="item"><div class="row"><h3>Olive Oil Cake</h3><span class="pr">$8</span></div><p>Citrus, mascarpone cream</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap grid">
+  <div><h3>Open fire</h3><p>Every dish touches our wood-fired oven.</p></div>
+  <div><h3>Local produce</h3><p>Ingredients from growers within 100 miles.</p></div>
+  <div><h3>Private dining</h3><p>Celebrations for up to 40 guests.</p></div>
+</div></section>
+
+<section id="reserve"><div class="wrap res">
+  <div>
+    <span class="eyebrow" style="color:var(--ember)">Reservations</span>
+    <h2>Join us at the table</h2>
+    <p style="color:var(--muted);margin-bottom:24px">Book online or call us. Walk-ins are always welcome at the bar.</p>
+    <ul>
+      <li><b>Phone:</b> <a href="tel:+15550198877">(555) 019-8877</a></li>
+      <li><b>Address:</b> 48 Vine Street, Old Town</li>
+      <li><b>Hours:</b> Tue–Sun, 5pm–11pm</li>
+    </ul>
+  </div>
+  <form id="f">
+    <div class="two"><div><label>Name</label><input required></div><div><label>Phone</label><input type="tel" required></div></div>
+    <div class="two"><div><label>Date</label><input type="date" required></div><div><label>Time</label><select><option>6:00 pm</option><option>7:00 pm</option><option>8:00 pm</option><option>9:00 pm</option></select></div></div>
+    <label>Guests</label><select><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5+ guests</option></select>
+    <label>Special requests</label><textarea rows="2"></textarea>
+    <button class="btn">Reserve table</button>
+    <div class="ok" id="ok">Thank you! Your request is received, and we'll text you to confirm.</div>
+  </form>
+</div></section>
+<footer>© 2026 Olive & Ember · Demo website for portfolio purposes</footer>
+<script>
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');document.querySelectorAll('.menu').forEach(m=>m.classList.toggle('hide',m.dataset.g!==t.dataset.t));});
+document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('ok').style.display='block';e.target.reset();};
+</script>
+</body>
+</html>

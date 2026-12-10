@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serag | Web Designer & Developer</title>
+<meta name="description" content="Serag designs and builds fast, modern, mobile-friendly websites: business sites, landing pages, redesigns and more.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f7f4;--ink:#111;--muted:#5c5c5c;--line:#e3e3dd;--acc:#2563eb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif}
+nav{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font-weight:700;font-size:1.25rem}.logo span{color:var(--acc)}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:12px 22px;border-radius:10px;font-weight:500;transition:.2s}
+.btn:hover{background:var(--acc)}
+.btn.o{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.o:hover{background:var(--ink);color:#fff}
+.hero{padding:80px 0 70px}
+.avail{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted);margin-bottom:20px}
+.avail i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+h1{font-size:clamp(2.5rem,6.5vw,4.6rem);line-height:1.02;letter-spacing:-.03em;max-width:900px;margin-bottom:22px}
+h1 em{font-style:normal;color:var(--acc)}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:600px;margin-bottom:30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:70px 0}
+.label{font-size:.8rem;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);margin-bottom:10px}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em;margin-bottom:34px}
+.work{display:grid;gap:26px}
+.proj{display:grid;grid-template-columns:1.25fr 1fr;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.25s}
+.proj:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.07)}
+.thumb{min-height:260px;display:flex;align-items:center;justify-content:center;padding:28px}
+.screen{width:100%;max-width:380px;background:#fff;border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.25);overflow:hidden}
+.screen .top{height:22px;background:#eee;display:flex;gap:5px;align-items:center;padding:0 9px}.screen .top i{width:7px;height:7px;border-radius:50%;background:#ccc}
+.screen .body{height:170px;padding:18px}
+.t1{background:linear-gradient(135deg,#14b8a6,#0f766e)}.t1 .body{background:linear-gradient(135deg,#ecfdf5,#fff)}
+.t2{background:linear-gradient(135deg,#7c5cff,#22d3ee)}.t2 .body{background:#0b0b14}
+.t3{background:linear-gradient(135deg,#ea580c,#7c2d12)}.t3 .body{background:radial-gradient(circle at 70% 40%,#ea580c,#1c1917 70%)}
+.ln{height:10px;border-radius:5px;margin-bottom:9px}
+.info{padding:34px;display:flex;flex-direction:column;justify-content:center}
+.info h3{font-size:1.6rem;margin-bottom:6px}
+.info .type{color:var(--acc);font-weight:500;font-size:.9rem;margin-bottom:12px}
+.info p{color:var(--muted);margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.chips span{font-size:.78rem;border:1px solid var(--line);padding:4px 10px;border-radius:999px;color:var(--muted)}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.s{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+.s h3{font-size:1.15rem;margin-bottom:6px}.s p{color:var(--muted);font-size:.93rem}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:st}
+.step{border-top:2px solid var(--ink);padding-top:16px}
+.step:before{counter-increment:st;content:"0" counter(st);font-family:'Space Grotesk';font-weight:700;color:var(--acc)}
+.step h3{margin:6px 0}.step p{color:var(--muted);font-size:.93rem}
+.contact{background:var(--ink);color:#fff;border-radius:26px;padding:60px 34px;text-align:center}
+.contact p{color:#bbb;max-width:520px;margin:0 auto 26px}
+.contact .btn{background:#fff;color:var(--ink)}.contact .btn:hover{background:var(--acc);color:#fff}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:34px 0}
+@media(max-width:860px){.proj,.svc,.steps{grid-template-columns:1fr}.steps{gap:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="#" class="logo">serag<span>.</span></a><a href="#contact" class="btn">Hire me</a></nav>
+
+<div class="hero">
+  <div class="avail"><i></i> Available for new projects</div>
+  <h1>I build websites that <em>look great</em> and turn visitors into customers.</h1>
+  <p>Hi, I'm Serag, a web designer and developer. I create fast, modern, mobile-friendly websites for businesses, startups and individuals.</p>
+  <div class="cta"><a href="#work" class="btn">See my work</a><a href="#contact" class="btn o">Start a project</a></div>
+</div>
+
+<section id="work">
+  <div class="label">Selected work</div>
+  <h2>Recent projects</h2>
+  <div class="work">
+    <a class="proj" href="dental.html">
+      <div class="thumb t1"><div class="screen"><div class="top"><i></i><i></i><i></i></div><div class="body"><div class="ln" style="width:40%;background:#0f766e"></div><div class="ln" style="width:85%;height:18px;background:#0f172a"></div><div class="ln" style="width:65%;background:#cbd5e1"></div><div class="ln" style="width:30%;height:22px;border-radius:11px;background:#0f766e;margin-top:14px"></div></div></div></div>
+      <div class="info"><div class="type">Business website</div><h3>Meridian Dental Clinic</h3><p>A trustworthy, mobile-first clinic site with services, reviews, a tap-to-call button and an appointment request form.</p><div class="chips"><span>Responsive</span><span>Booking form</span><span>Tap-to-call</span><span>SEO-ready</span></div><span class="btn o" style="align-self:flex-start">View live demo →</span></div>
+    </a>
+    <a class="proj" href="saas.html">
+      <div class="thumb t2"><div class="screen"><div class="top"><i></i><i></i><i></i></div><div class="body"><div class="ln" style="width:70%;height:18px;margin:10px auto;background:#ececf5"></div><div class="ln" style="width:50%;margin:0 auto 14px;background:#7c5cff"></div><div style="display:flex;gap:6px"><div class="ln" style="flex:1;height:60px;background:#14141f"></div><div class="ln" style="flex:1;height:60px;background:#14141f"></div><div class="ln" style="flex:1;height:60px;background:#14141f"></div></div></div></div></div>
+      <div class="info"><div class="type">Product landing page</div><h3>Flowly SaaS App</h3><p>A conversion-focused landing page with a product mock-up, features, a monthly/yearly pricing toggle, FAQ and sign-up.</p><div class="chips"><span>Landing page</span><span>Pricing toggle</span><span>Dark UI</span><span>JavaScript</span></div><span class="btn o" style="align-self:flex-start">View live demo →</span></div>
+    </a>
+    <a class="proj" href="restaurant.html">
+      <div class="thumb t3"><div class="screen"><div class="top"><i></i><i></i><i></i></div><div class="body"><div class="ln" style="width:30%;background:#fdba74;margin-top:30px"></div><div class="ln" style="width:75%;height:22px;background:#fff"></div><div class="ln" style="width:55%;background:rgba(255,255,255,.5)"></div><div class="ln" style="width:35%;height:20px;background:#c2410c;margin-top:12px"></div></div></div></div>
+      <div class="info"><div class="type">Restaurant website</div><h3>Olive & Ember</h3><p>An elegant restaurant site with a tabbed menu, story section and an online table reservation form.</p><div class="chips"><span>Restaurant</span><span>Interactive menu</span><span>Reservations</span><span>Responsive</span></div><span class="btn o" style="align-self:flex-start">View live demo →</span></div>
+    </a>
+  </div>
+</section>
+
+<section>
+  <div class="label">Services</div>
+  <h2>What I can build for you</h2>
+  <div class="svc">
+    <div class="s"><h3>Business websites</h3><p>Professional multi-page sites that build trust and bring in leads.</p></div>
+    <div class="s"><h3>Landing pages</h3><p>Focused pages for products, services and ad campaigns.</p></div>
+    <div class="s"><h3>Website redesigns</h3><p>Turn an outdated site into a fast, modern, mobile-friendly one.</p></div>
+    <div class="s"><h3>Design to code</h3><p>Convert Figma or PSD designs into clean, responsive HTML/CSS.</p></div>
+    <div class="s"><h3>Portfolio sites</h3><p>Personal websites that showcase your work and skills.</p></div>
+    <div class="s"><h3>Fixes & updates</h3><p>Quick changes, bug fixes and improvements to existing sites.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="label">Process</div>
+  <h2>How we'll work together</h2>
+  <div class="steps">
+    <div class="step"><h3>Brief</h3><p>You tell me about your business, goals and style.</p></div>
+    <div class="step"><h3>Design</h3><p>I design the layout and write clear copy if you need it.</p></div>
+    <div class="step"><h3>Build</h3><p>I build a fast, responsive site, and you review it.</p></div>
+    <div class="step"><h3>Launch</h3><p>I make final tweaks and help you go live.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact">
+    <h2 style="margin-bottom:14px">Have a project in mind?</h2>
+    <p>Send me a short description of what you need, and I'll reply with a clear plan, price and timeline.</p>
+    <a href="#" class="btn">Message me on PeoplePerHour</a>
+  </div>
+</section>
+<footer>© 2026 Serag · Web Design & Development</footer>
+</div>
+</body>
+</html>
