@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Log in · Al-Hassan Team</title>
-<link rel="icon" href="assets/badge-light.svg">
+<link rel="icon" href="badge-light.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -182,7 +182,7 @@ table.t tr:last-child td{border-bottom:none}
 <!-- =================== LOGIN =================== -->
 <div id="login">
   <div class="lg-art">
-    <a href="index.html"><img src="assets/logo-horizontal-dark.svg" alt="Al-Hassan Team" style="height:46px"></a>
+    <a href="alhassan.html"><img src="logo-horizontal-dark.svg" alt="Al-Hassan Team" style="height:46px"></a>
     <div>
       <span class="demo-tag" style="background:#ffffff22;color:#fff" data-t="demoTag"></span>
       <h1 data-t="lgTitle"></h1>
@@ -198,7 +198,7 @@ table.t tr:last-child td{border-bottom:none}
   </div>
   <div class="lg-form">
     <div class="lg-card">
-      <a href="index.html" class="mobile-logo"><img src="assets/logo-horizontal-light.svg" alt="Al-Hassan Team" style="height:38px"></a>
+      <a href="alhassan.html" class="mobile-logo"><img src="logo-horizontal-light.svg" alt="Al-Hassan Team" style="height:38px"></a>
       <h2 style="margin-top:18px;font-size:1.5rem" data-t="welcome"></h2>
       <p style="color:var(--sec)" data-t="loginSub"></p>
       <div class="seg" id="roleSeg">
@@ -213,7 +213,7 @@ table.t tr:last-child td{border-bottom:none}
       <button class="btn" style="width:100%;margin-top:6px;padding:12px" id="loginBtn" data-t="login"></button>
       <div class="hint" id="loginHint"></div>
       <div class="row" style="margin-top:14px;justify-content:space-between">
-        <a href="index.html" style="font-size:.85rem;color:var(--sec)" data-t="backHome"></a>
+        <a href="alhassan.html" style="font-size:.85rem;color:var(--sec)" data-t="backHome"></a>
         <button class="btn ghost sm" id="resetBtn" data-t="resetDemo"></button>
       </div>
     </div>
@@ -224,7 +224,7 @@ table.t tr:last-child td{border-bottom:none}
 <!-- =================== APP =================== -->
 <div id="app" class="hide">
   <aside class="side" id="side">
-    <div class="logo"><a href="index.html"><img id="sideLogo" src="assets/logo-horizontal-light.svg" alt="Al-Hassan Team"></a></div>
+    <div class="logo"><a href="alhassan.html"><img id="sideLogo" src="logo-horizontal-light.svg" alt="Al-Hassan Team"></a></div>
     <nav class="menu" id="menu"></nav>
     <div class="me" id="me"></div>
   </aside>
@@ -504,7 +504,7 @@ function applyLang(){
   document.documentElement.lang = lang; document.documentElement.dir = lang==="ar"?"rtl":"ltr";
   document.documentElement.dataset.theme = theme;
   document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
-  $("#sideLogo").src = theme==="dark" ? "assets/logo-horizontal-dark.svg" : "assets/logo-horizontal-light.svg";
+  $("#sideLogo").src = theme==="dark" ? "logo-horizontal-dark.svg" : "logo-horizontal-light.svg";
   const tools = `<div class="lang"><button data-lang="en" class="${lang==="en"?"on":""}">EN</button><button data-lang="ar" class="${lang==="ar"?"on":""}">ع</button></div><button class="iconbtn" data-theme-toggle title="Theme">${theme==="dark"?"☀":"☾"}</button>`;
   $("#loginTools").innerHTML = tools; $("#appTools").innerHTML = tools;
   renderLoginRole();
@@ -728,7 +728,7 @@ function reportHtml(st, offset){
   const recs=[]; if(d.rows.length&&d.att<100) recs.push(t("recAtt",{n:first})); if(d.missing) recs.push(t("recWork")); if(d.avg!==null&&d.avg<70) recs.push(t("recScore")); if(!recs.length) recs.push(t("recGood"));
   const comment = DB.comments[st.id+"|"+d.a] || "";
   return `<div class="report" id="report">
-    <div class="rh"><div><img src="assets/logo-horizontal-light.svg" alt="Al-Hassan Team"><h2>${t("reportTitle")}</h2><div class="muted">${esc(st.courses.map(c=>course(c).name).join(" · "))}</div></div>
+    <div class="rh"><div><img src="logo-horizontal-light.svg" alt="Al-Hassan Team"><h2>${t("reportTitle")}</h2><div class="muted">${esc(st.courses.map(c=>course(c).name).join(" · "))}</div></div>
       <div style="text-align:end;font-size:.88rem" class="muted">${t("period")}<br><b style="color:#141a1e">${fDate(d.a)} – ${fDate(d.b-DAY)}</b><br>${t("generated")}: ${fDate(friday)}</div></div>
     <div class="grid g2" style="gap:6px 24px">
       <div><span class="muted">${t("studentName")}:</span> <b>${esc(st.name)}</b> <span class="mono muted">(${st.id})</span></div>
