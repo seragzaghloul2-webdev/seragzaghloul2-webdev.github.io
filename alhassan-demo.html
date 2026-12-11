@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr. Alhassan Platform | New System Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Brand colours: change these to match the real site ===== */
+:root{
+  --primary:#1e3a8a;      /* main brand colour */
+  --primary-2:#2f4fb3;
+  --accent:#f59e0b;       /* highlight colour */
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --ok:#16a34a; --warn:#d97706; --bad:#dc2626;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.demo-bar{background:var(--accent);color:#1f1300;text-align:center;font-size:.9rem;font-weight:600;padding:6px 10px}
+header{background:var(--primary);color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:12px;background:#fff;color:var(--primary);display:grid;place-items:center;font-weight:800;font-size:1.25rem}
+.brand b{font-size:1.25rem;display:block;line-height:1.2}
+.brand small{opacity:.8}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.12);padding:5px;border-radius:14px;flex-wrap:wrap}
+.tab{border:none;background:transparent;color:#fff;padding:9px 18px;border-radius:10px;cursor:pointer;font-weight:600}
+.tab.on{background:#fff;color:var(--primary)}
+main.wrap{padding:28px 18px 60px}
+.view{display:none}.view.on{display:block}
+h2{font-size:1.5rem;margin-bottom:4px}
+.sub{color:var(--muted);margin-bottom:22px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{font-size:1.1rem;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.btn{border:none;background:var(--primary);color:#fff;padding:10px 20px;border-radius:12px;cursor:pointer;font-weight:600;transition:.15s}
+.btn:hover{background:var(--primary-2)}
+.btn.out{background:#fff;color:var(--primary);border:1.5px solid var(--primary)}
+.btn.red{background:var(--bad)}.btn.green{background:var(--ok)}
+.btn.sm{padding:6px 12px;font-size:.88rem;border-radius:9px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+label{display:block;font-weight:600;font-size:.92rem;margin:10px 0 6px}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid #c7d2fe;border-color:var(--primary)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-block;padding:2px 11px;border-radius:999px;font-size:.8rem;font-weight:700}
+.p-ok{background:#dcfce7;color:#166534}.p-warn{background:#fef3c7;color:#92400e}.p-bad{background:#fee2e2;color:#991b1b}.p-live{background:#dbeafe;color:#1e40af}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{color:var(--muted);font-weight:600;font-size:.85rem}
+.bar{height:8px;background:#e5e7eb;border-radius:9px;overflow:hidden;min-width:90px}
+.bar i{display:block;height:100%;border-radius:9px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.stat small{color:var(--muted);display:block}
+.stat b{font-size:1.7rem;color:var(--primary)}
+.note{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:12px;padding:10px 14px;font-size:.9rem}
+.hide{display:none!important}
+/* live room */
+.room{background:#0b1229;color:#fff;border-radius:18px;overflow:hidden}
+.screen{aspect-ratio:16/8;background:radial-gradient(circle at 30% 30%,#334a9a,#0b1229 70%);display:grid;place-items:center;position:relative}
+.screen .t{font-size:1.3rem;font-weight:700;text-align:center}
+.live{position:absolute;top:14px;left:14px;background:#dc2626;padding:2px 12px;border-radius:8px;font-weight:700;font-size:.85rem}
+.timer{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.4);padding:2px 12px;border-radius:8px;font-variant-numeric:tabular-nums}
+.roombar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;gap:10px;flex-wrap:wrap}
+.log{font-size:.88rem;max-height:220px;overflow:auto}
+.log div{padding:6px 0;border-bottom:1px dashed var(--line)}
+/* grading */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:#fff}
+.q .qt{font-weight:600;margin-bottom:8px}
+.opts label{display:flex;gap:8px;align-items:center;font-weight:500;margin:4px 0;cursor:pointer}
+.opts input{width:auto}
+.res{border-radius:12px;padding:10px 12px;margin-top:8px;font-size:.9rem}
+.res.ok{background:#f0fdf4;border:1px solid #bbf7d0}.res.part{background:#fffbeb;border:1px solid #fde68a}.res.no{background:#fef2f2;border:1px solid #fecaca}
+.scorebox{display:flex;align-items:center;gap:18px;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border-radius:16px;padding:18px 22px;margin-bottom:14px}
+.ring{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;font-weight:800;background:conic-gradient(var(--accent) var(--p),rgba(255,255,255,.2) 0)}
+.ring span{width:66px;height:66px;border-radius:50%;background:var(--primary);display:grid;place-items:center}
+.scan{border:2px dashed #cbd5e1;border-radius:14px;padding:18px;text-align:center;color:var(--muted);cursor:pointer;background:#f8fafc}
+.scan:hover{border-color:var(--primary);color:var(--primary)}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:sp 1s linear infinite;vertical-align:middle;margin-left:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* report */
+.report{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;max-width:860px;margin:0 auto}
+.rhead{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid var(--primary);padding-bottom:16px;margin-bottom:18px;gap:14px}
+.rhead h3{font-size:1.4rem;color:var(--primary)}
+.chart{display:flex;align-items:flex-end;gap:14px;height:150px;padding:10px 6px 0;border-bottom:1px solid var(--line)}
+.chart div{flex:1;text-align:center;font-size:.8rem;color:var(--muted)}
+.chart i{display:block;background:var(--primary);border-radius:8px 8px 0 0;margin:0 auto 6px;width:70%;max-width:46px}
+.chart b{display:block;color:var(--ink);font-size:.85rem}
+.ai-c{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:12px;padding:14px;margin-top:14px}
+.sign{display:flex;justify-content:space-between;margin-top:30px;color:var(--muted);font-size:.9rem}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:#0f172a;color:#fff;padding:12px 20px;border-radius:12px;transition:.3s;z-index:50;font-weight:600}
+.toast.on{transform:translateX(-50%) translateY(0)}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}.top{justify-content:center}.tabs{width:100%;justify-content:center}.tab{flex:1;padding:8px 10px}.report{padding:18px}.table-wrap{overflow-x:auto}}
+@media print{
+  body{background:#fff}
+  header,.demo-bar,.tabs,.noprint,.toast,.view:not(#v-parent),#v-parent>*:not(#reportArea){display:none!important}
+  #v-parent{display:block!important}
+  main{padding:0}.report{border:none;padding:0;max-width:100%}
+  .chart i,.rhead,.pill,.bar i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar noprint">⚠️ Demo version for presentation only: all names and grades are sample data</div>
+<header><div class="wrap top">
+  <div class="brand"><div class="logo">A</div><div><b>Mr. Alhassan Platform</b><small>Attendance, auto-correction and parent reports</small></div></div>
+  <nav class="tabs">
+    <button class="tab on" data-v="student">🎓 Student</button>
+    <button class="tab" data-v="teacher">👨‍🏫 Teacher</button>
+    <button class="tab" data-v="parent">👨‍👩‍👦 Parent</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<!-- ================= STUDENT ================= -->
+<section class="view on" id="v-student">
+  <div id="s-login">
+    <h2>Student login</h2>
+    <p class="sub">Students log in with their own student ID, and the system records when they join and leave each session automatically.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>🔐 Log in</h3>
+        <label>Student ID</label>
+        <input id="sid" placeholder="e.g. S1001" autocomplete="off">
+        <div class="row" style="margin-top:14px"><button class="btn" id="loginBtn">Log in</button><span id="loginErr" style="color:var(--bad);font-size:.9rem"></span></div>
+        <p style="margin-top:14px;font-size:.88rem;color:var(--muted)">Demo IDs: S1001 · S1002 · S1003 · S1004 · S1005 · S1006</p>
+      </div>
+      <div class="card">
+        <h3>⚙️ How it works</h3>
+        <ol style="padding-left:18px;color:#334155">
+          <li>The student logs in and clicks "Join session" → join time is recorded.</li>
+          <li>When they click "Leave" or close the page → leave time is recorded.</li>
+          <li>The system calculates time attended and the percentage of the session.</li>
+          <li>90% or more = "Attended full session".</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div id="s-home" class="hide">
+    <div class="row" style="justify-content:space-between;margin-bottom:18px">
+      <div><h2 id="s-hello"></h2><p class="sub" style="margin:0" id="s-meta"></p></div>
+      <button class="btn out sm" id="logoutBtn">Log out</button>
+    </div>
+    <div class="grid g2">
+      <div>
+        <div class="room">
+          <div class="screen"><span class="live hide" id="liveTag">● LIVE</span><span class="timer" id="timer">00:00:00</span>
+            <div class="t" id="roomTitle"></div></div>
+          <div class="roombar">
+            <div><b id="roomSession"></b><div style="opacity:.75;font-size:.88rem" id="roomInfo"></div></div>
+            <div class="row">
+              <button class="btn green" id="joinBtn">▶ Join session</button>
+              <button class="btn red hide" id="leaveBtn">⏹ Leave session</button>
+            </div>
+          </div>
+        </div>
+        <div class="card noprint" style="margin-top:14px">
+          <div class="row" style="justify-content:space-between">
+            <b>⏩ Speed up time (demo)</b>
+            <select id="speed" style="width:auto"><option value="1">Real time</option><option value="60" selected>1 minute = 1 second</option><option value="300">5 minutes = 1 second</option></select>
+          </div>
+          <p style="font-size:.85rem;color:var(--muted);margin-top:6px">The real version uses real time. Speed-up is only here to show the idea quickly.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>📋 My attendance</h3>
+        <div class="table-wrap"><table><thead><tr><th>Session</th><th>Time</th><th>Status</th></tr></thead><tbody id="myAtt"></tbody></table></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h3>📝 Current assignment: <span id="hwTitle"></span></h3>
+      <p class="sub" style="margin-bottom:12px">Answer here, or upload a photo of your answer sheet, and the AI corrector will mark it instantly.</p>
+      <div class="scan" id="scanBox">📷 Upload a photo of your answer sheet (demo: sample answers will be read)</div>
+      <div id="hwQs" style="margin-top:14px"></div>
+      <button class="btn" id="submitHw">Submit for AI correction</button>
+      <div id="hwResult" style="margin-top:16px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEACHER ================= -->
+<section class="view" id="v-teacher">
+  <h2>Teacher dashboard</h2>
+  <p class="sub">Track attendance live, review AI marking, and send weekly reports to parents.</p>
+  <div class="grid g4" id="tStats"></div>
+
+  <div class="card" style="margin-top:18px">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <h3 style="margin:0">🕒 Session attendance</h3>
+      <select id="tSession" style="width:auto;min-width:260px"></select>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Student</th><th>ID</th><th>Joined</th><th>Left</th><th>Time attended</th><th>Percentage</th><th>Status</th></tr></thead><tbody id="tAtt"></tbody></table></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card">
+      <h3>🤖 AI correction results</h3>
+      <div class="table-wrap"><table><thead><tr><th>Student</th><th>Assignment</th><th>Score</th><th></th></tr></thead><tbody id="tGrades"></tbody></table></div>
+      <p style="font-size:.85rem;color:var(--muted);margin-top:10px">The teacher can review any marking and change the score before approving it.</p>
+    </div>
+    <div class="card">
+      <h3>📨 Weekly parent reports</h3>
+      <p style="color:#334155;margin-bottom:12px">A report is created automatically for every student each week and sent to the parent linked to their student ID by WhatsApp or email, or printed.</p>
+      <div class="row"><button class="btn" id="sendAll">Send this week's reports to all parents</button><button class="btn out" id="printAll">Print a student report</button></div>
+      <div class="log" id="sendLog" style="margin-top:14px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARENT ================= -->
+<section class="view" id="v-parent">
+  <div class="noprint">
+    <h2>Weekly parent report</h2>
+    <p class="sub">Each parent is linked to their child's student ID and receives this report every week.</p>
+    <div class="card" style="margin-bottom:18px">
+      <div class="row">
+        <div style="flex:1;min-width:220px"><label style="margin-top:0">Choose student</label><select id="pStudent"></select></div>
+        <div class="row" style="align-self:flex-end">
+          <button class="btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+          <button class="btn green" id="waBtn">Send on WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="reportArea"></div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   DEMO DATA (in the real system this comes from a database)
+   ========================================================= */
+const SUBJECT = "Mathematics";
+const TEACHER = "Mr. Alhassan";
+const SESSION_MIN = 90; // length of each session in minutes
+
+const students = [
+  {id:"S1001", name:"Youssef Ahmed",   grade:"Grade 9", parent:"Ahmed Mahmoud",  phone:"+20 100 000 0001"},
+  {id:"S1002", name:"Mariam Khaled",   grade:"Grade 9", parent:"Khaled Samir",   phone:"+20 100 000 0002"},
+  {id:"S1003", name:"Omar Hassan",     grade:"Grade 9", parent:"Hassan Ali",     phone:"+20 100 000 0003"},
+  {id:"S1004", name:"Salma Tarek",   grade:"Grade 9", parent:"Tarek Fouad",   phone:"+20 100 000 0004"},
+  {id:"S1005", name:"Adam Mostafa",   grade:"Grade 9", parent:"Mostafa Reda",   phone:"+20 100 000 0005"},
+  {id:"S1006", name:"Jana Walid",    grade:"Grade 9", parent:"Walid Kamal",   phone:"+20 100 000 0006"}
+];
+
+// sessions of this week (last one is "today / live")
+const today = new Date();
+function dayOffset(d){const x=new Date(today);x.setDate(x.getDate()+d);return x;}
+const fmtDate = d => d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+const sessions = [
+  {id:"L1", title:"Session 1: Linear equations", date:dayOffset(-6)},
+  {id:"L2", title:"Session 2: Inequalities",                date:dayOffset(-4)},
+  {id:"L3", title:"Session 3: Word problems",       date:dayOffset(-2)},
+  {id:"L4", title:"Session 4: Unit 1 revision",   date:dayOffset(0), live:true}
+];
+
+// minutes attended per student per past session (0 = absent)
+const seed = {L1:[90,88,62,90,0,85], L2:[89,90,90,40,90,0], L3:[90,90,75,90,88,90]};
+const attendance = {}; // attendance[sessionId][studentId] = {join, leave, min}
+sessions.forEach(s=>attendance[s.id]={});
+Object.entries(seed).forEach(([sid,arr])=>{
+  const s=sessions.find(x=>x.id===sid);
+  arr.forEach((m,i)=>{ if(!m) return;
+    const join=new Date(s.date);join.setHours(18,m<SESSION_MIN?5:0,0,0);
+    const leave=new Date(join.getTime()+m*60000);
+    attendance[sid][students[i].id]={join,leave,min:m};
+  });
+});
+// a few students already in the live session
+[["S1002",0],["S1003",3],["S1004",1]].forEach(([id,late])=>{
+  const j=new Date();j.setMinutes(j.getMinutes()-20+late);
+  attendance.L4[id]={join:j,leave:null,min:0,liveSince:Date.now()-(20-late)*60000};
+});
+
+// assignment with answer key
+const assignment = {
+  id:"HW3", title:"Session 3 homework: Word problems", total:20,
+  questions:[
+    {type:"mcq", q:"1) Solve: 2x + 6 = 14", opts:["x = 3","x = 4","x = 10","x = 8"], answer:1, pts:4},
+    {type:"mcq", q:"2) If 3x − 5 > 7, then:", opts:["x > 4","x < 4","x > 2","x = 4"], answer:0, pts:4},
+    {type:"num", q:"3) A number plus 9 equals 25. What is the number?", answer:16, pts:4},
+    {type:"text", q:"4) Explain the steps to solve 5x = 35.", keywords:[["divide","divided","division","dividing"],["5","five"],["7","seven"]], model:"Divide both sides by 5, so x = 7", pts:8}
+  ]
+};
+// pre-seeded AI grades (scores out of 20) for the weekly report
+const grades = {
+  S1001:{HW1:18,HW2:17}, S1002:{HW1:20,HW2:19,HW3:19}, S1003:{HW1:12,HW2:14},
+  S1004:{HW1:16,HW2:11,HW3:15}, S1005:{HW1:9,HW2:13}, S1006:{HW1:19,HW2:18,HW3:20}
+};
+const hwNames = {HW1:"Session 1 homework",HW2:"Session 2 homework",HW3:"Session 3 homework"};
+
+/* ========================= HELPERS ========================= */
+const $ = s=>document.querySelector(s);
+const t2 = d=>d?d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):"—";
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2600);}
+function status(min,live){
+  if(live) return '<span class="pill p-live">In session now</span>';
+  if(!min) return '<span class="pill p-bad">Absent</span>';
+  const p=min/SESSION_MIN;
+  if(p>=.9) return '<span class="pill p-ok">Attended full session</span>';
+  return '<span class="pill p-warn">Partial attendance</span>';
+}
+function barHtml(min,live){const p=Math.min(100,Math.round(min/SESSION_MIN*100));const c=live?"var(--primary)":p>=90?"var(--ok)":p>=50?"var(--warn)":"var(--bad)";return `<div class="row" style="flex-wrap:nowrap"><div class="bar" style="flex:1"><i style="width:${p}%;background:${c}"></i></div><b style="font-size:.85rem;min-width:38px">${p}%</b></div>`;}
+function liveMin(rec){ if(!rec) return 0; if(rec.leave) return rec.min; return rec.min + (Date.now()-rec.liveSince)/60000*speedOf(rec);}
+let speed=60; const speedOf=rec=>rec.speed||1;
+function norm(s){return String(s).replace(/[ً-ْ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();}
+
+/* ========================= TABS ========================= */
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));$("#v-"+b.dataset.v).classList.add("on");
+  if(b.dataset.v==="teacher") renderTeacher(); if(b.dataset.v==="parent") renderReport();
+});
+
+/* ========================= STUDENT ========================= */
+let me=null, tick=null;
+const live = sessions.find(s=>s.live);
+$("#loginBtn").onclick=login; $("#sid").onkeydown=e=>{if(e.key==="Enter")login();};
+function login(){
+  const id=$("#sid").value.trim().toUpperCase(); const s=students.find(x=>x.id===id);
+  if(!s){$("#loginErr").textContent="Incorrect student ID";return;}
+  me=s;$("#loginErr").textContent="";
+  $("#s-login").classList.add("hide");$("#s-home").classList.remove("hide");
+  $("#s-hello").textContent="Welcome, "+s.name+" 👋";
+  $("#s-meta").textContent=s.grade+" · ID "+s.id+" · Parent: "+s.parent;
+  $("#roomTitle").innerHTML=TEACHER+"<br><small style='opacity:.7;font-weight:500'>"+SUBJECT+"</small>";
+  $("#roomSession").textContent=live.title;
+  $("#roomInfo").textContent=fmtDate(live.date)+" · Session length "+SESSION_MIN+" minutes";
+  const rec=attendance.L4[me.id];
+  if(rec&&!rec.leave){ rec.speed=1; startTick(); toggleRoom(true); } else toggleRoom(false);
+  renderMyAtt(); renderHw();
+}
+$("#logoutBtn").onclick=()=>{me=null;clearInterval(tick);$("#s-home").classList.add("hide");$("#s-login").classList.remove("hide");$("#sid").value="";};
+function toggleRoom(inside){$("#joinBtn").classList.toggle("hide",inside);$("#leaveBtn").classList.toggle("hide",!inside);$("#liveTag").classList.toggle("hide",!inside);}
+$("#speed").onchange=e=>{speed=+e.target.value;const r=me&&attendance.L4[me.id];if(r&&!r.leave){r.min=liveMin(r);r.liveSince=Date.now();r.speed=speed;}};
+$("#joinBtn").onclick=()=>{
+  const r=attendance.L4[me.id]||{min:0,join:new Date()};
+  r.leave=null;r.liveSince=Date.now();r.speed=speed;if(!r.join)r.join=new Date();
+  attendance.L4[me.id]=r;toggleRoom(true);startTick();renderMyAtt();
+  toast("✅ You joined the session at "+t2(r.join));
+};
+$("#leaveBtn").onclick=()=>{
+  const r=attendance.L4[me.id];r.min=Math.min(SESSION_MIN,liveMin(r));r.leave=new Date();
+  clearInterval(tick);toggleRoom(false);renderMyAtt();
+  const p=Math.round(r.min/SESSION_MIN*100);
+  toast(p>=90?"✅ Full attendance recorded ("+p+"%)":"⚠️ Partial attendance recorded ("+p+"%)");
+};
+function startTick(){clearInterval(tick);tick=setInterval(()=>{
+  const r=me&&attendance.L4[me.id];if(!r||r.leave)return;
+  let m=liveMin(r); if(m>=SESSION_MIN){m=SESSION_MIN;}
+  const sec=Math.floor(m*60);$("#timer").textContent=[sec/3600|0,(sec%3600)/60|0,sec%60].map(n=>String(n).padStart(2,"0")).join(":");
+  renderMyAtt();
+},500);}
+window.addEventListener("beforeunload",()=>{const r=me&&attendance.L4[me.id];if(r&&!r.leave){r.min=liveMin(r);r.leave=new Date();}});
+function renderMyAtt(){
+  $("#myAtt").innerHTML=sessions.map(s=>{const r=attendance[s.id][me.id];const isLive=s.live&&r&&!r.leave;const m=isLive?Math.min(SESSION_MIN,liveMin(r)):(r?r.min:0);
+    return `<tr><td>${s.title}<div style="font-size:.8rem;color:var(--muted)">${fmtDate(s.date)}</div></td><td>${Math.round(m)} min</td><td>${s.live&&!r?'<span class="pill p-live">Not joined yet</span>':status(m,isLive)}</td></tr>`;}).join("");
+}
+
+/* ---------- homework + AI correction ---------- */
+function renderHw(){
+  $("#hwTitle").textContent=assignment.title;$("#hwResult").innerHTML="";
+  $("#hwQs").innerHTML=assignment.questions.map((q,i)=>{
+    let inp="";
+    if(q.type==="mcq") inp=`<div class="opts">${q.opts.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join("")}</div>`;
+    else if(q.type==="num") inp=`<input id="q${i}" placeholder="Type your answer">`;
+    else inp=`<textarea id="q${i}" rows="3" placeholder="Write your steps"></textarea>`;
+    return `<div class="q"><div class="qt">${q.q} <span style="color:var(--muted);font-weight:500">(${q.pts} marks)</span></div>${inp}<div id="r${i}"></div></div>`;
+  }).join("");
+}
+$("#scanBox").onclick=()=>{
+  const box=$("#scanBox");box.innerHTML='<span class="spinner" style="border-color:var(--primary);border-top-color:transparent"></span> Reading the answer sheet...';
+  setTimeout(()=>{
+    // sample "read" answers from a scanned paper
+    document.querySelector('input[name=q0][value="1"]').checked=true;
+    document.querySelector('input[name=q1][value="2"]').checked=true;
+    $("#q2").value="16";$("#q3").value="Divide both sides by 5";
+    box.innerHTML="✅ Answer sheet read and converted to text. Check it, then click \"Submit for AI correction\".";
+  },1400);
+};
+$("#submitHw").onclick=()=>{
+  const btn=$("#submitHw");btn.disabled=true;btn.innerHTML='AI is marking your answers <span class="spinner"></span>';
+  setTimeout(()=>{
+    let total=0;const fb=[];
+    assignment.questions.forEach((q,i)=>{
+      let got=0,cls="no",msg="";
+      if(q.type==="mcq"){const c=document.querySelector(`input[name=q${i}]:checked`);
+        if(c&&+c.value===q.answer){got=q.pts;cls="ok";msg="Correct.";}
+        else{msg=(c?"Incorrect.":"Not answered.")+" Correct answer: "+q.opts[q.answer]+".";fb.push(q.q);}}
+      else if(q.type==="num"){const v=parseFloat(norm($("#q"+i).value));
+        if(v===q.answer){got=q.pts;cls="ok";msg="Correct.";}else{msg="The correct answer is "+q.answer+". Hint: number = 25 − 9.";fb.push(q.q);}}
+      else{const v=norm($("#q"+i).value).toLowerCase();const hits=q.keywords.filter(g=>g.some(k=>v.includes(norm(k))));
+        got=Math.round(q.pts*hits.length/q.keywords.length);
+        cls=got===q.pts?"ok":got>0?"part":"no";
+        const miss=[];if(!hits.includes(q.keywords[0]))miss.push("mention dividing");if(!hits.includes(q.keywords[1]))miss.push("dividing by 5");if(!hits.includes(q.keywords[2]))miss.push("the final answer x = 7");
+        msg=got===q.pts?"Complete, clear explanation.":"Missing: "+miss.join(", ")+". Model answer: "+q.model+".";if(got<q.pts)fb.push(q.q);}
+      total+=got;
+      $("#r"+i).innerHTML=`<div class="res ${cls}"><b>${got} / ${q.pts}</b> · ${msg}</div>`;
+    });
+    grades[me.id]=grades[me.id]||{};grades[me.id].HW3=total;
+    const p=Math.round(total/assignment.total*100);
+    $("#hwResult").innerHTML=`<div class="scorebox"><div class="ring" style="--p:${p}%"><span>${total}</span></div><div><b style="font-size:1.2rem">Your score: ${total} out of ${assignment.total}</b><div style="opacity:.85">${p>=85?"Excellent! Keep it up 👏":p>=60?"Good. Review the questions marked above.":"Needs review. Watch the Session 3 recording again."}</div><div style="opacity:.7;font-size:.85rem;margin-top:4px">Your result has been sent to the teacher and will appear in the weekly parent report.</div></div></div>`;
+    btn.disabled=false;btn.textContent="Correct again";
+  },1800);
+};
+
+/* ========================= TEACHER ========================= */
+sessions.forEach(s=>$("#tSession").insertAdjacentHTML("beforeend",`<option value="${s.id}" ${s.live?"selected":""}>${s.title}${s.live?" (live now)":""}</option>`));
+$("#tSession").onchange=renderTeacher;
+let tTick=null;
+function renderTeacher(){
+  const sid=$("#tSession").value;const s=sessions.find(x=>x.id===sid);
+  const rows=students.map(st=>{const r=attendance[sid][st.id];const isLive=r&&!r.leave&&s.live;const m=r?(isLive?Math.min(SESSION_MIN,liveMin(r)):r.min):0;
+    return `<tr><td><b>${st.name}</b></td><td>${st.id}</td><td>${r?t2(r.join):"—"}</td><td>${r&&r.leave?t2(r.leave):isLive?"—":"—"}</td><td>${Math.round(m)} min</td><td>${barHtml(m,isLive)}</td><td>${status(m,isLive)}</td></tr>`;});
+  $("#tAtt").innerHTML=rows.join("");
+  // stats
+  const past=sessions.filter(x=>!x.live);
+  const attRate=Math.round(past.reduce((a,x)=>a+students.filter(st=>(attendance[x.id][st.id]||{}).min>=SESSION_MIN*.9).length,0)/(past.length*students.length)*100);
+  const all=Object.values(grades).flatMap(g=>Object.values(g));const avg=Math.round(all.reduce((a,b)=>a+b,0)/all.length/20*100);
+  const nowIn=students.filter(st=>{const r=attendance.L4[st.id];return r&&!r.leave}).length;
+  $("#tStats").innerHTML=[["Students",students.length],["In session now",nowIn],["Full attendance this week",attRate+"%"],["Average homework score",avg+"%"]].map(([a,b])=>`<div class="stat"><small>${a}</small><b>${b}</b></div>`).join("");
+  // grades
+  $("#tGrades").innerHTML=students.flatMap(st=>Object.entries(grades[st.id]||{}).slice(-1).map(([hw,g])=>`<tr><td>${st.name}</td><td>${hwNames[hw]}</td><td><input type="number" min="0" max="20" value="${g}" style="width:70px;padding:5px 8px" data-s="${st.id}" data-h="${hw}" class="gEdit"> / 20</td><td><span class="pill ${g>=17?"p-ok":g>=12?"p-warn":"p-bad"}">${g>=17?"Excellent":g>=12?"Good":"Needs support"}</span></td></tr>`)).join("");
+  document.querySelectorAll(".gEdit").forEach(i=>i.onchange=()=>{grades[i.dataset.s][i.dataset.h]=Math.max(0,Math.min(20,+i.value));toast("Updated score approved");renderTeacher();});
+  clearInterval(tTick);if(s.live)tTick=setInterval(()=>{if($("#v-teacher").classList.contains("on"))renderTeacherLiveOnly();},1000);
+}
+function renderTeacherLiveOnly(){ if($("#tSession").value==="L4"){const f=document.activeElement&&document.activeElement.classList.contains("gEdit");if(!f)renderTeacher();} }
+$("#sendAll").onclick=()=>{
+  const log=$("#sendLog");log.innerHTML="";let i=0;
+  const go=()=>{if(i>=students.length){toast("✅ "+students.length+" reports sent to parents");return;}
+    const st=students[i++];log.insertAdjacentHTML("beforeend",`<div>✅ <b>${st.name}</b>'s report → ${st.parent} (WhatsApp ${st.phone})</div>`);log.scrollTop=1e6;setTimeout(go,350);};
+  go();
+};
+$("#printAll").onclick=()=>{document.querySelector('.tab[data-v="parent"]').click();setTimeout(()=>window.print(),300);};
+
+/* ========================= PARENT REPORT ========================= */
+students.forEach(s=>$("#pStudent").insertAdjacentHTML("beforeend",`<option value="${s.id}">${s.name} (${s.id})</option>`));
+$("#pStudent").onchange=renderReport;
+$("#waBtn").onclick=()=>{const st=students.find(x=>x.id===$("#pStudent").value);toast("✅ Report sent to "+st.parent+" on WhatsApp (demo)");};
+function renderReport(){
+  const st=students.find(x=>x.id===$("#pStudent").value);
+  const rows=sessions.map(s=>{const r=attendance[s.id][st.id];const isLive=s.live&&r&&!r.leave;const m=r?(isLive?Math.min(SESSION_MIN,liveMin(r)):r.min):0;
+    return {s,m,isLive,txt:s.live&&!r?'<span class="pill p-live">Not joined</span>':status(m,isLive)};});
+  const done=rows.filter(x=>!x.s.live||x.m);const full=done.filter(x=>x.m>=SESSION_MIN*.9).length;
+  const attPct=Math.round(done.reduce((a,x)=>a+Math.min(1,x.m/SESSION_MIN),0)/done.length*100);
+  const g=grades[st.id]||{};const gv=Object.values(g);const avg=gv.length?Math.round(gv.reduce((a,b)=>a+b,0)/gv.length/20*100):0;
+  const missing=Object.keys(hwNames).filter(k=>!(k in g));
+  const level=avg>=85?"Excellent":avg>=70?"Very good":avg>=55?"Good":"Needs support";
+  const strengths=avg>=80?"consistent, strong work solving equations":"improving understanding of the basics";
+  const advice=[];
+  if(attPct<90)advice.push("attending every session in full, as there was an absence or early leave this week");
+  if(missing.length)advice.push("handing in missing homework: "+missing.map(k=>hwNames[k]).join(", "));
+  if(avg<70)advice.push("rewatching session recordings and practising extra word problems");
+  if(!advice.length)advice.push("keeping up this level and trying the extra challenge exercises");
+  const from=fmtDate(sessions[0].date),to=fmtDate(today);
+  $("#reportArea").innerHTML=`
+  <div class="report">
+    <div class="rhead">
+      <div><div class="brand"><div class="logo" style="background:var(--primary);color:#fff">A</div><div><h3>Mr. Alhassan Platform</h3><div style="color:var(--muted)">Weekly parent report · ${SUBJECT}</div></div></div></div>
+      <div style="text-align:right;font-size:.9rem;color:var(--muted)">Period<br><b style="color:var(--ink)">${from}<br>to ${to}</b></div>
+    </div>
+    <div class="grid g2" style="margin-bottom:16px">
+      <div><b>Student:</b> ${st.name}<br><b>Student ID:</b> ${st.id}<br><b>Grade:</b> ${st.grade}</div>
+      <div><b>Parent:</b> ${st.parent}<br><b>Phone:</b> ${st.phone}<br><b>Overall rating:</b> <span class="pill ${avg>=70?"p-ok":avg>=55?"p-warn":"p-bad"}">${level}</span></div>
+    </div>
+    <div class="grid g3" style="margin-bottom:18px">
+      <div class="stat"><small>Attendance rate</small><b>${attPct}%</b></div>
+      <div class="stat"><small>Full sessions attended</small><b>${full} / ${done.length}</b></div>
+      <div class="stat"><small>Homework average</small><b>${avg}%</b></div>
+    </div>
+    <h4 style="margin-bottom:6px">🕒 Attendance</h4>
+    <table style="margin-bottom:18px"><thead><tr><th>Session</th><th>Date</th><th>Time attended</th><th>Status</th></tr></thead><tbody>
+      ${rows.map(x=>`<tr><td>${x.s.title}</td><td>${fmtDate(x.s.date)}</td><td>${Math.round(x.m)} of ${SESSION_MIN} min</td><td>${x.txt}</td></tr>`).join("")}
+    </tbody></table>
+    <h4 style="margin-bottom:6px">📝 Homework scores (out of 20)</h4>
+    <div class="chart">${Object.keys(hwNames).map(k=>{const v=g[k];return `<div><b>${v??"—"}</b><i style="height:${v?v/20*110:4}px;${v?"":"background:#e5e7eb"}"></i>${hwNames[k]}${v===undefined?"<br><span style='color:var(--bad)'>Not submitted</span>":""}</div>`}).join("")}</div>
+    <div class="ai-c">
+      <b>🤖 Performance summary (generated automatically, reviewed by the teacher)</b>
+      <p style="margin-top:6px">${st.name} attended ${full} of ${done.length} sessions in full this week, with an attendance rate of ${attPct}%, and an average homework score of ${avg}%. Strengths: ${strengths}.</p>
+      <p style="margin-top:6px"><b>We recommend:</b> ${advice.join("; ")}.</p>
+    </div>
+    <div style="margin-top:14px"><b>Teacher's notes:</b><div style="border-bottom:1px dotted #94a3b8;height:28px"></div><div style="border-bottom:1px dotted #94a3b8;height:28px"></div></div>
+    <div class="sign"><span>Teacher's signature: ${TEACHER}</span><span>Parent's signature: ..................</span></div>
+  </div>`;
+}
+
+/* first render */
+renderReport();
+</script>
+</body>
+</html>
